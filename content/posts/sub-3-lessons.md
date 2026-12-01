@@ -13,15 +13,19 @@ My first marathon was Utrecht, May 2023: 4:18, no coach and plenty of mistakes. 
 
 ## Every workout matters, even if it doesn’t look good. Trust the process
 
-Some sessions will feel heavy, slow and ugly, and your watch will judge you. Ignore it. Fitness is the sum of many workouts, not a highlight reel of perfect ones. A bad interval session on tired legs still teaches your body to work under fatigue, which is exactly what kilometer 35 feels like. Don't judge your form by a single day; look at the trend over weeks. Show up, do the work, let the plan do its job.
+Some sessions will feel heavy, slow and ugly, and your watch will judge you. Ignore it. Fitness is the sum of many workouts, not a highlight reel of perfect ones. A bad interval session on tired legs still teaches your body to work under fatigue, which is exactly what kilometer 35 feels like. Don't judge your form by a single day; look at the trend over weeks.
+
+And the truth is, you won't feel fully recovered until race day. Most workouts will start with fatigue from the previous ones, and that is fine. That is what it takes. Your muscles will ache most of the time, so learn to embrace it. Just know the difference: mild soreness is part of the deal, but sharp or unusual pain is your body telling you something is wrong. Don't ignore it. More on that later.
+
+Show up, do the work, and let the plan do its job.
 
 ## Heart rate is key: during workouts and during the race
 
 Pace lies, heart rate doesn't. Wind, hills, heat and a bad night's sleep all change what a given pace costs you, and heart rate hands you the bill honestly. In training it keeps easy days easy and tells you when you are not recovered. In the race it is your early-warning system: if it drifts up in the first half, you are borrowing energy from kilometer 30, and the interest rate is brutal. Learn what marathon heart rate feels like in training, then trust it over the adrenaline on race day.
 
-One tip: buy a chest strap heart rate monitor. Other types are unreliable, and the optical sensor on your watch is almost useless while running. Cadence lock, a loose strap or a cold wrist, and it shows numbers that have nothing to do with your heart. If you are going to trust a number, make sure it is the right one.
+One tip: buy a chest-strap heart rate monitor. The optical sensor on your watch is almost useless while running. Cadence lock, a loose watch band or a cold wrist, and it shows numbers that have nothing to do with your heart. If you are going to trust a number, make sure it is the right one.
 
-And if you're serious about training by heart rate, functional diagnostics is a good investment. A lab test determines your precise heart rate zones and your current VO2 max, instead of relying on formulas or your watch's estimates.
+And if you're serious about training by heart rate, VO2 max and lactate testing is a good investment. A lab test determines your precise heart rate zones and your current VO2 max, instead of relying on formulas or your watch's estimates.
 
 ## Carbs are your friend. So is water
 
@@ -37,7 +41,11 @@ Yes, 50%. Every kilometer makes you a bit tighter, and tight muscles change your
 
 ## Painkillers are a bad idea for running
 
-Pain is information, and painkillers just mute the messenger. If you need a pill to run, something is wrong, and running through it turns a two-week niggle into a two-month break. In a marathon it's worse: anti-inflammatories plus dehydration plus three hours of effort is a real risk for your kidneys. Fix the cause instead: rest, see a physio, adjust the plan.
+Pain is information, and painkillers just mute the messenger. If you need a pill to run, something is wrong, and running through it turns a two-week niggle into a two-month break. In a marathon it's worse: anti-inflammatories plus dehydration plus three hours of effort is a real risk for your kidneys.
+
+I learned this the hard way in Berlin. I arrived in peak shape, but with a minor, annoying injury: a deep callus under my foot that showed up during taper week (of course). Even walking hurt. I had no plan B, so I took ibuprofen and decided to test my luck. It was a stupid idea. Berlin gave us 26°C, so on top of the usual marathon dehydration and unusual heat, I gave my kidneys extra work. I barely remember the last 14 kilometers; it felt like a nightmare. I didn't stop and I didn't walk; I just pushed through on mental games alone. The recovery was brutal, and it cost me the 2025 Amsterdam Marathon participation.
+
+Fix the cause instead: rest, see a physio and adjust the plan. And always, I mean ALWAYS, have a plan B. Betting a whole training block on a single race day is putting all your eggs in one basket. Think through the what-ifs in advance and have a backup race lined up a week or two later.
 
 ## Champion in training or champion in the race. No ego lifting
 
@@ -69,7 +77,7 @@ Pacers, groups and friends on the course are nice, but they can't run a single k
 
 At the 2026 Amsterdam Marathon, I started at a 4:25 pace and let the 3:00 pacers go immediately. Around kilometer 30, I overtook the first two of them. A pace group looks like a free ride, but in reality it is a tight crowd of nervous people, where one clipped heel at a water station ends your day. No, thank you.
 
-There is nothing positive about a positive split. Start slower than your target pace and let your body wake up and fully switch on. The time you "lose" in the first kilometers is nothing compared to what you lose by blowing up after 30.
+There is nothing positive about a positive split. Start slower than your target pace and let your body wake up and fully switch on. The time you "lose" in the first kilometers is nothing compared to what you lose by blowing up after kilometer 30.
 
 ## Zone 2 training is overrated
 
