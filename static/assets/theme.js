@@ -1,58 +1,48 @@
-const THEMES = { system: "System", light: "Light", dark: "Dark" };
+// No saved choice means "follow the system theme".
 const root = document.documentElement;
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
 function read() {
   try {
-    return localStorage.getItem("theme");
+    const theme = localStorage.getItem("theme");
+    return theme === "light" || theme === "dark" ? theme : null;
   } catch {
     return null;
   }
 }
 
-function apply(theme) {
-  if (!(theme in THEMES)) theme = "system";
-  if (theme === "system") delete root.dataset.theme;
-  else root.dataset.theme = theme;
-  for (const button of document.querySelectorAll("[data-set-theme]")) {
-    button.setAttribute("aria-pressed", String(button.dataset.setTheme === theme));
+function save(theme) {
+  try {
+    if (theme) localStorage.setItem("theme", theme);
+    else localStorage.removeItem("theme");
+  } catch {
+    // storage blocked: the theme still applies to this page
   }
-  document.querySelector(".theme-switcher > button")?.setAttribute("aria-label", `Theme: ${THEMES[theme]}`);
-  return theme;
 }
 
-apply(read());
+function effective() {
+  return read() ?? (systemDark.matches ? "dark" : "light");
+}
+
+function apply() {
+  const saved = read();
+  if (saved) root.dataset.theme = saved;
+  else delete root.dataset.theme;
+  document.querySelector(".theme-toggle")?.setAttribute("aria-pressed", String(effective() === "dark"));
+}
+
+apply();
 
 document.addEventListener("DOMContentLoaded", () => {
-  const switcher = document.querySelector(".theme-switcher");
-  if (!switcher) return;
-  const toggle = switcher.querySelector(":scope > button");
-  apply(read());
-
-  const setOpen = (open) => {
-    switcher.classList.toggle("open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-  };
-
-  toggle.addEventListener("click", () => setOpen(!switcher.classList.contains("open")));
-  switcher.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-set-theme]");
-    if (!button) return;
-    const theme = apply(button.dataset.setTheme);
-    try {
-      localStorage.setItem("theme", theme);
-    } catch {
-      // storage blocked: the theme still applies to this page
-    }
-    setOpen(false);
-    toggle.focus();
+  const toggle = document.querySelector(".theme-toggle");
+  if (!toggle) return;
+  apply();
+  toggle.addEventListener("click", () => {
+    const next = effective() === "dark" ? "light" : "dark";
+    const system = systemDark.matches ? "dark" : "light";
+    // Picking the system's own theme goes back to following the system.
+    save(next === system ? null : next);
+    apply();
   });
-  switcher.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && switcher.classList.contains("open")) {
-      setOpen(false);
-      toggle.focus();
-    }
-  });
-  document.addEventListener("click", (event) => {
-    if (!switcher.contains(event.target)) setOpen(false);
-  });
+  systemDark.addEventListener("change", apply);
 });

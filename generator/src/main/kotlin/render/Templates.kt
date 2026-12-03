@@ -391,24 +391,9 @@ class Templates(
     }
 
     private fun FlowContent.themeSwitcher() =
-        div("theme-switcher") {
-            button(type = ButtonType.button) {
-                attributes["aria-label"] = "Theme: System"
-                attributes["aria-expanded"] = "false"
-                attributes["aria-haspopup"] = "true"
-                icon("theme", 22)
-            }
-            ul {
-                listOf("system" to "System", "light" to "Light", "dark" to "Dark").forEach { (theme, label) ->
-                    li {
-                        button(type = ButtonType.button) {
-                            attributes["data-set-theme"] = theme
-                            attributes["aria-pressed"] = (theme == "system").toString()
-                            +label
-                        }
-                    }
-                }
-            }
+        button(type = ButtonType.button, classes = "theme-toggle") {
+            attributes["aria-label"] = "Toggle dark theme"
+            icon("theme", 22)
         }
 
     private fun FlowContent.socialLinks() {
