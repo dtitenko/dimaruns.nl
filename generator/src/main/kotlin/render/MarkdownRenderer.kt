@@ -4,9 +4,11 @@ import org.commonmark.ext.autolink.AutolinkExtension
 import org.commonmark.ext.gfm.strikethrough.StrikethroughExtension
 import org.commonmark.ext.gfm.tables.TablesExtension
 import org.commonmark.ext.heading.anchor.HeadingAnchorExtension
+import org.commonmark.node.Link
 import org.commonmark.node.Node
 import org.commonmark.node.Paragraph
 import org.commonmark.parser.Parser
+import org.commonmark.renderer.html.AttributeProvider
 import org.commonmark.renderer.html.HtmlRenderer
 import org.commonmark.renderer.text.TextContentRenderer
 
@@ -25,6 +27,7 @@ data class RenderedMarkdown(
 private val WHITESPACE = Regex("\\s+")
 private val H2 = Regex("""<h2 id="([^"]+)">(.*?)</h2>""")
 private val TAG = Regex("<[^>]+>")
+private val EXTERNAL = Regex("^https?://")
 
 fun String.noBreakSub3(): String = replace("sub-3", "sub\u20113")
 
@@ -32,7 +35,7 @@ fun String.noBreakSub3(): String = replace("sub-3", "sub\u20113")
  * CommonMark + GFM tables, strikethrough and autolinks. Headings get `id`s for deep links.
  *
  * Raw HTML in Markdown is escaped and unsafe URLs (e.g. `javascript:`) are dropped, so posts cannot
- * inject scripts and the site can run with a strict Content-Security-Policy.
+ * inject scripts and the site can run with a strict Content-Security-Policy. Links to other sites open in a new tab.
  */
 class MarkdownRenderer {
     private val extensions =
@@ -49,7 +52,14 @@ class MarkdownRenderer {
             .extensions(extensions)
             .escapeHtml(true)
             .sanitizeUrls(true)
-            .build()
+            .attributeProviderFactory { _ ->
+                AttributeProvider { node, _, attributes ->
+                    if (node is Link && EXTERNAL.containsMatchIn(node.destination)) {
+                        attributes["target"] = "_blank"
+                        attributes["rel"] = "nofollow noopener noreferrer"
+                    }
+                }
+            }.build()
     private val textRenderer = TextContentRenderer.builder().build()
 
     fun render(markdown: String): RenderedMarkdown {

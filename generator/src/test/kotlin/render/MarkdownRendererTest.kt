@@ -23,7 +23,15 @@ class MarkdownRendererTest :
             val html = renderer.render("| a | b |\n|---|---|\n| 1 | 2 |\n\n~~old~~ https://example.com").html
             html shouldContain "<table>"
             html shouldContain "<del>old</del>"
-            html shouldContain "href=\"https://example.com\">https://example.com</a>"
+            html shouldContain "href=\"https://example.com\""
+            html shouldContain ">https://example.com</a>"
+        }
+
+        test("opens links to other sites in a new tab, keeps local links in the same tab") {
+            val links = renderer.render("[out](https://example.com) [home](/about/)").html.split("</a>")
+            links[0] shouldContain "target=\"_blank\""
+            links[0] shouldContain "rel=\"nofollow noopener noreferrer\""
+            links[1] shouldNotContain "target="
         }
 
         test("gives headings ids for deep links") {
