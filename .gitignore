@@ -16,3 +16,6 @@ node_modules/
 .tools/
 .playwright-mcp/
 .design-after/
+.claude/settings.local.json
+__pycache__/
+*.pyc
