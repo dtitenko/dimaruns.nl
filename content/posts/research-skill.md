@@ -2,52 +2,97 @@
 title: I type "research", Claude does the rest
 date: 2026-12-08
 slug: claude-research-skill
-summary: A Claude Code skill that turns one word into a fact-checked web page and a Telegram post. Every claim has a source, and two independent checkers verify each one before anything is published.
-tags: [it, ai, running]
+summary: A Claude Code skill that turns one word into a fact-checked web page and a Telegram post. Every claim carries a source and a verbatim quote, two independent subagents verify each one, and a script refuses to publish until they agree.
+tags: [it, ai]
 ---
 
-Ask an AI to research something and you usually get a wall of text in the chat. It sounds confident, half the numbers have no source, and a week later you can't find it. I wanted something different: one word from me, and a page I can open on my phone, forward to a friend and trust.
+Ask an AI to research something and you usually get a wall of text in the chat. It sounds confident, half the numbers have no source, and a week later you can't find it. I wanted one word from me and a result I can open on my phone, forward and trust.
 
-So I built a [research skill](https://github.com/dtitenko/dimaruns.nl/tree/main/skills/research) for Claude Code. I type "research", and Claude does the rest in the same turn, without asking me anything.
+So I built a [research skill](https://github.com/dtitenko/dimaruns.nl/tree/main/skills/research) for Claude Code. I type "research", and Claude runs a fixed pipeline in the same turn, without asking me anything. Research isn't done until every step is done, and the result is never a file on disk: it's a link and a post.
 
-## An example: Saucony for a marathon
-
-Say I want new race shoes for the next marathon. I type:
+## An example
 
 > research Saucony for marathon race
 
-The result is [this page](https://r.dimaruns.nl/jfw8ydrlxsh50cks3b6jz96w/): "Saucony plated shoes for the marathon". It compares the three Endorphins you could race 42.2 km in, with US prices from December 2026.
+The result is [this page](https://r.dimaruns.nl/jfw8ydrlxsh50cks3b6jz96w/): a comparison of three racing shoes with prices, weights and specs. It opens with "The gist in a minute", a one-line verdict and points with numbers, followed by numbered contents, key-number tiles, bar charts, product cards, a specs table and 14 folded sources. It ends with "What I could not find": an honest "I don't know" beats a confident guess.
 
-It starts with "The gist in a minute", the verdict first:
+## The pipeline
 
-> Race the marathon in the Elite 3 if you like a soft, bouncy shoe; take the Pro 5 if you want a steadier ride for $50 less. The Speed 6 is the training partner, not the race shoe.
+Seven steps, none optional:
 
-Then the numbers: Elite 3 at $290 and 210 g, Pro 5 at $240 and 215 g, Speed 6 at $175 and 230 g with a nylon plate, all three with an 8 mm drop. There's even a tip I wouldn't have searched for: the previous Elite 2 is on clearance from $119.88, if your size is still there. The last point is an action: run 25–30 km with marathon-pace blocks in the Elite 3 before race day, and race the Pro 5 if it feels unstable late in the run.
+| # | Step | Done when |
+|---|---|---|
+| 1 | Collect facts | every claim has a URL and a verbatim quote |
+| 2 | Write the page | the template is filled, with at least 3 visual blocks |
+| 3 | Independent check | two checker verdicts, every claim SUPPORTED |
+| 4 | Passport | `passport.py` added author, checker, N of N, cost, version |
+| 5 | Publish | git push, CI deploy, the URL returns 200 |
+| 6 | Look, then show | layout checked, then opened once in my browser |
+| 7 | Telegram post | `tg_post.py` returned the message ids |
 
-Below that: a section per shoe with a product card, a "How to choose" section, one table with all the specs, 14 sources, and a section I like most: "What I could not find". No lab test measures energy return across all three shoes, and prices are US-only. An honest "I don't know" beats a confident guess.
+The "done when" column matters more than the steps. Each condition is something a script or a `curl` can check, so the agent can't declare victory early.
 
-## Facts only, with evidence
+## Evidence first, text second
 
-The core rule: no source, no claim. Every number, price, date or spec is a line in an evidence file with a URL and a verbatim quote from that page. "About" and "according to some sources" don't count. If a site blocks the request, Claude tries another route; if nothing works, the claim goes to "What I could not find".
+Every number, price, date or spec is a line in an evidence file before it appears in the text:
 
-## Two checkers, not one
+```json
+{
+  "id": "elite3-price",
+  "text": "Endorphin Elite 3 costs $289.95",
+  "url": "https://…",
+  "snippet": "<verbatim quote from the page>"
+}
+```
 
-A model doesn't see the mistakes it just wrote. So the author never checks its own text. Two independent Claude subagents verify every claim, and neither sees the other's result. Each one opens every URL itself and reads what is there now, instead of trusting the stored quote. A claim stays on the page only when both checkers say it's supported. Everything else is removed, and the check runs again until nothing is left to remove.
+No verbatim snippet, no claim. In the HTML, each claim is wrapped in an element with `data-claim="elite3-price"`, so every sentence with a fact points back to its evidence. If a site returns 403 or a captcha, Claude tries another route: a cache, a mirror, another outlet. If nothing works, the claim moves to "What I could not find".
 
-At the top of every page is a passport. For the Saucony page it says: written by Claude Opus 5.5, checked by Claude Opus ×2, verified 30 of 30 claims, cost ≈ $10.
+## Two checkers, and a script that says no
 
-The passport is honest about the weak spot too: both checkers are from the same model family as the author, so they can share its blind spots. It's a much better check than none, but it isn't a human editor.
+A model doesn't see the mistakes it just wrote, so the author never checks its own text. Two checker subagents run independently, and neither sees the other's result. The checker prompt is blunt: the stored snippet was written by the author and may be invented, so open every URL yourself and judge only what is on the page now. Each claim gets SUPPORTED, NOT_SUPPORTED or CONTRADICTED, with the URL and a verbatim quote. The prompt names the classic traps: per day vs per month, GB vs TB, with or without VAT, a link that leads to the neighbouring listing.
 
-## A link, not a file
+Then `passport.py` does the bookkeeping. It collects every `data-claim` id on the page and matches it against both verdict files. One missing verdict, one claim that isn't SUPPORTED in both, or one SUPPORTED without a quote, and it exits with code 1 and writes nothing. The agent removes the claim from the text and runs the check again until the script is happy.
 
-A report in a folder on disk isn't a result. The result is a link and a message:
+Only then does the passport go under the title: written by, checked by, verified N of N, cost, created, updated, version. For the Saucony page it says 30 of 30 claims, about $10 in tokens. The cost is never $0: it shows how much work went in. The passport is honest about the weak spot too: both checkers come from the same model family as the author, so they can share its blind spots.
 
-1. **The page** goes to a private GitHub repo, and CI deploys it to `r.dimaruns.nl` at 24 random characters. Nobody can guess the address, search engines are told to stay away on three levels, and the link still works when I forward it.
-2. **Claude looks at the page first** in its own browser: images, the table of contents, a 375 px phone screen. Only then does it open the page in mine, exactly once.
-3. **A Telegram post** lands in my private chat: the verdict, key points with numbers, what to do, the check line and the cost, with the page's HTML attached as a reply.
+## Private by default
 
-So I read the summary on my phone and open the full page only if I want to dig in.
+Research pages don't live in this public repo. `new_page.py` copies the page into a private repo under 24 random characters from Python's `secrets` module, and a push to `main` deploys it with GitHub Actions to an assets-only Cloudflare Worker on `r.dimaruns.nl`. Nobody can guess the address, and the link still works when I forward it.
 
-## Try it
+Search engines are kept out on three levels: `noindex` meta tags in the page, an `X-Robots-Tag` header and a `robots.txt` that disallows everything. Commit messages never mention the topic, just `page: research-<N>`.
 
-The skill is plain Markdown plus a few Python scripts using only the standard library. It's in the [dimaruns.nl repo](https://github.com/dtitenko/dimaruns.nl/tree/main/skills/research), with setup steps for the site, the subdomain and the Telegram bot. Take it, change the domain, and make "research" mean something you can trust.
+Every page is one self-contained HTML file: CSS inline, the blog's fonts embedded as base64. It looks like the rest of the site, and it works offline, as a saved file or a Telegram attachment.
+
+## The Telegram post
+
+The last step posts a summary to my private Telegram chat. Here is the post for the Saucony page:
+
+![Telegram post for the Saucony research: the title links to the page, then a verdict, key points with numbers, options, what to do, a hidden spoiler, and a footer with the author, the checker, 30/30 verified claims, the cost and the version.](/assets/research-telegram.png)
+
+`tg_post.py` validates the post before sending it. It refuses a post that is shorter than 1,200 or longer than 4,096 characters, doesn't start with a title linking to the page, has fewer than three bold sections, has no cost or version, or contains Markdown, because Telegram only speaks a small HTML subset. Then it sends the post, sends the page's HTML file as a reply, and writes both message ids to a ledger. Without the ids, a post can't be edited or deleted later. When a page is updated, it gets a new post with "— 2" in the title.
+
+## The skill
+
+The whole thing is plain Markdown and Python scripts that use only the standard library:
+
+```text
+skills/research/
+├── SKILL.md            pipeline and rules
+├── .env.example        repo, domain, bot, chat
+├── references/
+│   ├── checker-prompt.md
+│   ├── page.md         layout rules
+│   ├── setup.md        one-time setup
+│   └── telegram.md     post format
+├── scripts/
+│   ├── dr_env.py       loads the .env
+│   ├── new_page.py     random address, noindex
+│   ├── passport.py     verdicts, passport, fonts
+│   ├── tg_post.py      validates and sends the post
+│   └── toc.py          numbered contents
+├── templates/
+│   └── page.html       starter page with all CSS
+└── fonts/              the blog's fonts
+```
+
+It's all in the [dimaruns.nl repo](https://github.com/dtitenko/dimaruns.nl/tree/main/skills/research). Take it, change the domain and the chat, and make "research" mean something you can trust.

@@ -602,8 +602,6 @@ main {
 
   & img {
     display: block;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
     border: 1px solid var(--rule);
     border-radius: var(--radius);
   }
