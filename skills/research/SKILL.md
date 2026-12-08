@@ -56,7 +56,7 @@ Updating a page means steps 3–7 again with version +1 and a new post with "—
 ## 2. A page people want to read
 
 Full rules: `references/page.md`, starter: `templates/page.html`. In short:
-white background · `<h1>` → passport → "The gist in a minute" (verdict + 5–7 points with numbers, the
+dimaruns.nl style, light only · `<h1>` → passport → "The gist in a minute" (verdict + 5–7 points with numbers, the
 last one an action) → numbered contents 1, 2, 2.1 · at least **3 visual blocks** (key numbers banner,
 bars, scale, steps) · sources folded under `<details>` · shopping lists as cards with photos ·
 "⬇ Save" button · noindex meta tags · body up to ~60 KB: bigger is not better. Every factual claim is

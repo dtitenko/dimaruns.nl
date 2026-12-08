@@ -1,12 +1,14 @@
 # Research page: layout
 
 The starter with all CSS is `templates/page.html`. Copy it, change the content, leave the style alone.
+The style matches dimaruns.nl: warm paper, Barlow Condensed headings, Source Serif body, orange accent.
+Keep the `/*fonts*/` line in the CSS: `scripts/passport.py` embeds the site fonts there as base64.
 
 ## Top of the page (always the same order)
 
 1. `<h1>`: the title, without "Research:" or dates.
 2. **Passport**: grey block placed by `scripts/passport.py`, never drawn by hand. Each item on its own line:
-   ✍️ Written by · 🔍 Checked by · ✅ Verified N of N · 💵 Cost · 🕐 Created · 🔄 Updated · 🔢 Version.
+   Written by · Checked by · Verified N of N · Cost · Created · Updated · Version.
 3. `<p class="meta">`: date and who it is for / what it is about, one line.
 4. **"The gist in a minute"** (`.tldr`): the first line is a direct verdict (take / don't take / on what
    conditions), then 5–7 points, each with a number, the last one what to do. Someone reading on a phone
@@ -28,9 +30,9 @@ The starter with all CSS is `templates/page.html`. Copy it, change the content, 
 
 ## Technical
 
-- White background only, no `prefers-color-scheme: dark`: pages get forwarded and printed.
+- Light only (the site's paper colour, white when printed), no `prefers-color-scheme: dark`: pages get forwarded and printed.
 - Full `<!doctype html>` wrapper, `charset`, `viewport`, CSS and JS inline: one file, works offline.
 - noindex meta block right after `viewport` (in the starter).
 - "⬇ Save" button in the top right corner (in the starter): saves the page as a file.
-- Body size up to ~60 KB. Over 100 KB: a separate pass "cut in half, lose nothing important".
+- Body size up to ~60 KB, not counting the ~145 KB of embedded fonts. Over 100 KB: a separate pass "cut in half, lose nothing important".
 - Check at 375 px width: no horizontal scroll, tables scroll inside themselves.

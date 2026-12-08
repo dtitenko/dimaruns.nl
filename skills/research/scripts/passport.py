@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Matches the page's data-claim ids against the checkers' verdicts, puts the passport under <h1>, writes evidence.json.
+"""Matches the page's data-claim ids against the checkers' verdicts, puts the passport under <h1>, embeds the site fonts
+at /*fonts*/ in the CSS, writes evidence.json.
 
   python3 passport.py index.html --verdicts checker/a.json checker/b.json --author "Claude Opus 5.5" \
       --checker "Claude Opus ×2 (independent subagents, same model family)" --cost '≈ $4.20 (Virtual)' [--version 2]
@@ -8,13 +9,24 @@
 A claim passes only when every verdict file marks it SUPPORTED with a URL and a quote.
 Exit code 1 and nothing written otherwise.
 """
-import argparse, datetime, html as H, json, os, re, sys
+import argparse, base64, datetime, html as H, json, os, re, sys
 
-ROW = ('<span style="display:flex;gap:10px;padding:3px 0;border-top:1px solid #e6e8ec">'
-       '<span style="min-width:min(190px,42%);color:#4b5563">{k}</span><b>{v}</b></span>')
-BOX = ('<p class="verified" data-kind="passport" style="background:#f7f8fa;border:1px solid #e6e8ec;'
-       'border-radius:12px;padding:8px 16px;margin:14px 0 18px;font-size:14.5px;line-height:1.5;'
-       'display:flex;flex-direction:column">{rows}</p>')
+ROW = '<span class="pp-row"><span class="pp-k">{k}</span><b>{v}</b></span>'
+BOX = '<p class="verified" data-kind="passport">{rows}</p>'
+FONTS = [("Barlow Condensed", "barlow-condensed-700-normal", 700, "normal"),
+         ("Barlow", "barlow-500-normal", 500, "normal"), ("Barlow", "barlow-600-normal", 600, "normal"),
+         ("Source Serif 4", "source-serif-4-400-normal", 400, "normal"),
+         ("Source Serif 4", "source-serif-4-400-italic", 400, "italic")]
+
+
+def embed_fonts(page):
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts")
+    css = "".join(
+        f'@font-face{{font-family:"{fam}";src:url(data:font/woff2;base64,'
+        f'{base64.b64encode(open(os.path.join(d, f + ".woff2"), "rb").read()).decode()}) format("woff2");'
+        f"font-weight:{w};font-style:{st};font-display:swap}}" for fam, f, w, st in FONTS)
+    return re.sub(r"/\*fonts\*/(?:.*?/\*/fonts\*/)?", lambda m: "/*fonts*/" + css + "/*/fonts*/", page,
+                  count=1, flags=re.S)
 
 
 def now():
@@ -57,14 +69,14 @@ def main():
 
     page = open(a.page, encoding="utf-8").read()
     claims = sorted({c for grp in re.findall(r'data-claim="([^"]+)"', page) for c in grp.split()})
-    rows = [("✍️ Written by", a.author)]
+    rows = [("Written by", a.author)]
     evidence = None
 
     if a.no_facts:
         if claims:
             sys.exit(f"❌ --no-facts, but the page has {len(claims)} data-claim ids: they need a check")
         if a.checker:
-            rows.append(("🔍 Checked by", a.checker))
+            rows.append(("Checked by", a.checker))
     else:
         if not a.verdicts or not a.checker:
             sys.exit("❌ --verdicts and --checker are required (or --no-facts for a page without facts)")
@@ -88,23 +100,24 @@ def main():
         if not claims:
             sys.exit("❌ the page has no data-claim: mark the claims or use --no-facts")
         first = next(iter(heads.values()))
-        rows += [("🔍 Checked by", a.checker),
-                 ("✅ Verified", f"{len(claims)} of {len(claims)} claims, each with a source")]
+        rows += [("Checked by", a.checker),
+                 ("Verified", f"{len(claims)} of {len(claims)} claims, each with a source")]
         evidence = {"author": a.author, "verified_by": a.checker, "checked_at": now(),
                     "claims": [{"id": i, "url": first[i]["url"], "quote": first[i]["quote"],
                                 "verdict": "SUPPORTED"} for i in claims]}
 
-    created = a.created or old_field(page, "🕐 Created") or now()
-    prev_ver = old_field(page, "🔢 Version")
+    created = a.created or old_field(page, "Created") or now()
+    prev_ver = old_field(page, "Version")
     version = a.version or (int(prev_ver) + 1 if prev_ver and prev_ver.isdigit() else 1)
-    rows += [("💵 Cost", a.cost), ("🕐 Created", created),
-             ("🔄 Updated", a.updated or now()), ("🔢 Version", str(version))]
+    rows += [("Cost", a.cost), ("Created", created),
+             ("Updated", a.updated or now()), ("Version", str(version))]
     box = BOX.format(rows="".join(ROW.format(k=k, v=H.escape(v)) for k, v in rows))
 
     page = re.sub(r'<p class="verified" data-kind="passport".*?</p>\s*', "", page, flags=re.S)
     page, n = re.subn(r"(</h1>)", lambda m: m.group(1) + "\n" + box, page, count=1)
     if not n:
         sys.exit("❌ the page has no <h1>")
+    page = embed_fonts(page)
     open(a.page, "w", encoding="utf-8").write(page)
     if evidence:
         json.dump(evidence, open(os.path.join(os.path.dirname(os.path.abspath(a.page)), "evidence.json"), "w",
