@@ -21,11 +21,19 @@ Show up, do the work, and let the plan do its job.
 
 ## Heart rate is key: during workouts and during the race
 
-Pace lies, heart rate doesn't. Wind, hills, heat and a bad night's sleep all change what a given pace costs you, and heart rate hands you the bill honestly. In training it keeps easy days easy and tells you when you are not recovered. In the race it is your early-warning system: if it drifts up in the first half, you are borrowing energy from kilometer 30, and the interest rate is brutal. Learn what marathon heart rate feels like in training, then trust it over the adrenaline on race day.
+Tuesday, your regular 8 km base run. You slept enough, Garmin gave you a promising sleep score of 85, and still you woke up tired and don't feel like running. You dig up a motivational quote somewhere in your head, lace up, put on that cold chest strap and head out the door. After 300 meters your heart rate is already 140. A hundred meters later it's 145, and you're not even at your Sunday long-run pace.
 
-One tip: buy a chest-strap heart rate monitor. The optical sensor on your watch is almost useless while running. Cadence lock, a loose watch band or a cold wrist, and it shows numbers that have nothing to do with your heart. If you are going to trust a number, make sure it is the right one.
+We've all been there. It's accumulated fatigue from your previous workouts, and here's the hard truth: if you're serious about your goal, most of your workouts will feel like this. You have two options.
 
-And if you're serious about training by heart rate, VO2 max and lactate testing is a good investment. A lab test determines your precise heart rate zones and your current VO2 max, instead of relying on formulas or your watch's estimates.
+**Option 1:** ignore your heart rate and chase your target pace. Congrats, you get 20 kudos on Strava instead of 18. You've also piled even more fatigue onto your body and sacrificed tomorrow's interval session, because your legs won't be recovered enough for speed work.
+
+**Option 2:** slow down and listen to your heart, literally. The workout still does its job; it just won't be as fast as you'd like.
+
+In the race, heart rate is your early-warning system. If it drifts up in the first half, you are borrowing energy from kilometer 30, and the interest rate is brutal. Learn what marathon heart rate feels like in training, then trust it over the adrenaline when the gun goes off.
+
+Remember that cold chest strap? Buy one. The optical sensor on your watch is almost useless while running: cadence lock, a loose band or a cold wrist, and it shows numbers that have nothing to do with your heart. If you are going to trust a number, make sure it's the right one.
+
+And if you're serious about training by heart rate, get a VO2 max and lactate test. A lab measures your precise heart rate zones and your current VO2 max, so you don't have to rely on formulas or your watch's estimates.
 
 ## Carbs are your friend. So is water
 
