@@ -5,7 +5,7 @@ Cloudflare resources for dimaruns.nl, managed with [OpenTofu](https://opentofu.o
 | File | Manages |
 |---|---|
 | `zone.tf` | The `dimaruns.nl` zone (adopted with an `import` block), TLS/HTTPS settings, optional DNSSEC |
-| `dns.tf` | DNS records. For now only records saying the domain sends no email (null MX, SPF, DMARC, DKIM) |
+| `dns.tf` | DNS records. For now only records saying the domain sends no email (DMARC, DKIM). Cloudflare Email Routing manages the MX and SPF records |
 | `storage.tf` | D1 database, KV namespace and R2 media bucket used by the edge Worker |
 
 ## Running locally
