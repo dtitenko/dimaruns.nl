@@ -1,6 +1,6 @@
 ---
 title: Personal wealth tracker which I can trust
-date: 2027-01-05
+date: 2026-12-27
 slug: wealth-inbox-agent
 summary: "The figures in the screenshots are made up, I wish they were true 🥲 The real ones come from statements I forward to my agent by email: Claude reads them, code checks them, and I approve every change. Here's how it works, and how I measured whether to trust it."
 tags: [it, ai]
