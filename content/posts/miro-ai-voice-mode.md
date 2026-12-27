@@ -4,6 +4,8 @@ date: 2026-09-17
 slug: miro-ai-voice-mode-canvas-26
 summary: At Canvas '26 we showed people talking to their Miro boards, live on four keynote stages. I was an engineer on AI Voice Mode, and we got there from kickoff in about ten weeks.
 tags: [it, ai, miro]
+image: /assets/miro-voice-architecture.png
+imageAlt: "UML component diagram. The user speaks with the Voice agent, which only converses and exchanges live audio with the OpenAI Realtime API. The Voice agent delegates to the Agent platform, which does the work on the Miro board through tool calls and sends results back."
 ---
 
 At [Canvas '26](https://miro.com/newsroom/miro-takes-aim-at-the-gap-between-ai-potential-and-organizational-reality/) — San Francisco, London, Sydney and Tokyo — we showed something I'd been dreaming about for a while: people talking to their Miro boards, live on stage. In Tokyo, it even spoke Japanese.
