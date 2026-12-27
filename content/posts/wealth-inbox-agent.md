@@ -1,11 +1,11 @@
 ---
-title: How I got AI to read my bank statements, and when I trust it
+title: Personal wealth tracker which I can trust
 date: 2027-01-05
 slug: wealth-inbox-agent
-summary: I forward a statement by email, Claude reads it, code checks it, and I approve the change. Here's how it works, how I measured whether it can be trusted, and where it still can't.
+summary: "The figures in the screenshots are made up, I wish they were true 🥲 The real ones come from statements I forward to my agent by email: Claude reads them, code checks them, and I approve every change. Here's how it works, and how I measured whether to trust it."
 tags: [it, ai]
-image: /assets/wealth-overview.png
-imageAlt: "Diagram of the stack: FastAPI, Claude, Langfuse, Cloudflare, MCP, GitHub Actions, OpenTofu and Grafana as connected cards, with Cloudflare in the middle of most connections."
+image: /assets/wealth-net-worth.png
+imageAlt: "The home page of the wealth inbox agent, with made-up figures: a pie chart of the portfolio next to the total and a table of positions."
 ---
 
 A statement lands in my inbox. I forward it to my agent, and soon there's a change to my net worth waiting for me: this holding went up, this cash balance went down, approve or reject.
@@ -62,6 +62,8 @@ This is what I used to build it:
 | Alert rules | Plain Python | More on that below |
 
 Around it, GitHub Actions runs the tests and evals, OpenTofu manages the infrastructure, Grafana does the monitoring, and Langfuse can trace every document.
+
+![Diagram of the stack: FastAPI, Claude, Langfuse, Cloudflare, MCP, GitHub Actions, OpenTofu and Grafana as connected cards, with Cloudflare in the middle of most connections.](/assets/wealth-overview.png)
 
 Two decisions matter more than the list of tools.
 
