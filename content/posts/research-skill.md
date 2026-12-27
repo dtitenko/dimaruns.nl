@@ -4,6 +4,8 @@ date: 2026-12-08
 slug: claude-research-skill
 summary: A Claude Code skill that turns one word into a fact-checked web page and a Telegram post. Every claim carries a source and a verbatim quote, two independent subagents verify each one, and a script refuses to publish until they agree.
 tags: [it, ai]
+image: /assets/research-pipeline.png
+imageAlt: "Pipeline diagram. The user types research. The Author agent collects facts and quotes and writes the page, then two checker subagents open every source. The script passport.py compares both verdicts: claims that are not supported go back to the Author, and when all are supported, the page and a Telegram post go out and the user gets a private link."
 ---
 
 Ask an AI to research something and you usually get a wall of text in the chat. It sounds confident, half the numbers have no source, and a week later you can't find it. I wanted one word from me and a result I can open on my phone, forward and trust.
