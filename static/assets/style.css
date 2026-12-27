@@ -337,6 +337,12 @@ main {
   align-items: start;
 }
 
+/* Nothing for the side column: one wider column in the middle. */
+.post:not(:has(> .results, > .post-aside)) {
+  grid-template-columns: minmax(0, 48rem);
+  justify-content: center;
+}
+
 .hero {
   grid-column: 1;
 
