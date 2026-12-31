@@ -51,7 +51,7 @@ npm run migrate:local && npm run dev                     # full site + API on ht
 
 ## Deployment
 
-Pushes to `main` run CI. The `deploy` job then takes the tested site and Worker artifacts, applies D1 migrations, runs `wrangler deploy` and smoke-tests `https://dimaruns.nl`. It runs in the `website` environment, which has no required reviewers, so every merge goes live without approval. Infrastructure changes still wait for approval in the `production` environment. It needs the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID`.
+Pushes to `main` run CI. The `deploy` job then takes the tested site and Worker artifacts, applies D1 migrations, runs `wrangler deploy` and smoke-tests `https://dimaruns.nl`. It runs in the `production` environment, so it waits for approval when that environment has required reviewers. It needs the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID`.
 
 To deploy manually (credentials come from `.env`):
 
