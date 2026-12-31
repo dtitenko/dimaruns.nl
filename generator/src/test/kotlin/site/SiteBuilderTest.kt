@@ -42,6 +42,7 @@ class SiteBuilderTest :
             (static / "assets").createDirectories()
             (static / "assets" / "style.css").writeText("body{}")
             (static / "favicon.svg").writeText("<svg/>")
+            (static / "apple-touch-icon.png").writeText("")
             (static / "assets" / "views.js").writeText("")
             (static / "assets" / "post.js").writeText("")
             (static / "assets" / "icons.svg").writeText("<svg/>")

@@ -241,6 +241,7 @@ class Templates(
                     preloadFont("/assets/fonts/source-serif-4-400-normal.woff2")
                     link(href = asset("/assets/style.css"), rel = "stylesheet")
                     link(href = asset("/favicon.svg"), rel = "icon", type = "image/svg+xml")
+                    link(href = asset("/apple-touch-icon.png"), rel = "apple-touch-icon")
                     // Classic (blocking) script so the saved theme applies before first paint.
                     script(src = asset("/assets/theme.js")) {}
                     openGraph("og:type", type)

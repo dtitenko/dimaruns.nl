@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#403e41"/><text x="16" y="22" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="#ffd866" text-anchor="middle">d</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath>
+  <g clip-path="url(#tile)">
+    <path fill="#ff8a4c" d="M0 0h64v64H0z"/>
+    <g transform="translate(5.500 5) rotate(6 32 32) scale(.92)">
+      <path fill="#f6f4ef" d="M19 26H55V34L60 42Q61 44 58 44H55V50Q55 57 48 57H44V76H20V54Q17 46 17 34Z"/>
+      <path fill="#161517" d="M15 24C18 12 26 5 36 5C49 5 58 14 58 30Q38 27 19 33C12 35 5 38 -1 43Q-4 44 -3 41C0 32 6 25 15 24Z"/>
+      <path fill="#f6f4ef" d="M56 25C55 19 51 16 45 17Q43 21 44 25Z"/>
+    </g>
+  </g>
+</svg>
