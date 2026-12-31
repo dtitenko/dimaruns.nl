@@ -1,5 +1,5 @@
 ---
-title: What can I do, and how can I get access?
+title: "Features: What can I do, and how can I get access?"
 date: 2026-12-31
 slug: feature-availability-vs-eligibility
 summary: Every locked button raises two questions. In my wealth management tool I first answered them as one, and it took me a while to see why that hurt. A story about feature availability and feature eligibility.
