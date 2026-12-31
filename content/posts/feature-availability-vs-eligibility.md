@@ -6,7 +6,6 @@ summary: Every locked button raises two questions. Answer them as one and it hur
 tags: [it, product]
 image: /assets/feature-access-cover.png
 imageAlt: "Two panels side by side. Availability: what can I do? The answer is yes, or no and why. Eligibility: how can I get access? The answer is the options open to me."
-draft: true
 ---
 
 Meet Sam. Sam is a financial adviser, and a client meeting starts in ten minutes. The client's portfolio is open in a wealth management tool, and Sam wants a second opinion on it from the AI financial advice feature. They find the button and click it. It's locked.
