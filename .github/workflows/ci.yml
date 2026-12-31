@@ -61,9 +61,10 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # Protect this environment with required reviewers to gate production deploys.
+    # Separate from `production`, which has required reviewers for infrastructure applies:
+    # the site deploys without approval once the build job passes.
     environment:
-      name: production
+      name: website
       url: https://dimaruns.nl
     concurrency:
       group: deploy-production
