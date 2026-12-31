@@ -41,7 +41,7 @@ class SiteBuilderTest :
             val static = Files.createTempDirectory("static")
             (static / "assets").createDirectories()
             (static / "assets" / "style.css").writeText("body{}")
-            (static / "favicon.svg").writeText("<svg/>")
+            (static / "favicon.png").writeText("")
             (static / "apple-touch-icon.png").writeText("")
             (static / "assets" / "views.js").writeText("")
             (static / "assets" / "post.js").writeText("")
