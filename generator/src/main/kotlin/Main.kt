@@ -37,7 +37,7 @@ private class Build : CliktCommand(name = "build") {
         .path(canBeFile = false)
         .default(Path("static"))
     private val out by option(help = "Output directory (fully replaced)").path().default(Path("build/site"))
-    private val drafts by option(help = "Include draft posts").flag()
+    private val drafts by option(help = "List draft posts like published ones").flag()
     private val baseUrl by option(help = "Override baseUrl from site.yaml, e.g. for preview deploys")
 
     override fun run() {
@@ -50,7 +50,8 @@ private class Build : CliktCommand(name = "build") {
                 throw ProgramResult(1)
             }
         echo(
-            "Built ${report.posts} post(s), ${report.tags} tag(s), ${report.files} file(s) " +
+            "Built ${report.posts} post(s), ${report.unlistedDrafts} unlisted draft(s), " +
+                "${report.tags} tag(s), ${report.files} file(s) " +
                 "into $out in ${started.elapsedNow().inWholeMilliseconds} ms",
         )
     }
@@ -87,7 +88,7 @@ private class Dev : CliktCommand(name = "dev") {
     private val content by option().path(mustExist = true, canBeFile = false).default(Path("content"))
     private val static by option().path(canBeFile = false).default(Path("static"))
     private val out by option().path().default(Path("build/site"))
-    private val drafts by option(help = "Include draft posts").flag()
+    private val drafts by option(help = "List draft posts like published ones").flag()
     private val port by option().int().default(Serve.DEFAULT_PORT)
 
     private fun rebuild() {

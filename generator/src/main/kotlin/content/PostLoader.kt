@@ -11,15 +11,12 @@ import kotlin.math.ceil
 private const val WORDS_PER_MINUTE = 200.0
 private const val MAX_EXCERPT_LENGTH = 200
 
-/** Loads and validates all posts. Fails with every problem found, not just the first one. */
+/** Loads and validates all posts, drafts included. Fails with every problem found, not just the first one. */
 class PostLoader(
     private val markdown: MarkdownRenderer = MarkdownRenderer(),
     private val yaml: Yaml = Yaml.default,
 ) {
-    fun load(
-        postsDir: Path,
-        includeDrafts: Boolean,
-    ): List<Post> {
+    fun load(postsDir: Path): List<Post> {
         val problems = mutableListOf<Problem>()
         val posts =
             findPosts(postsDir).mapNotNull { path ->
@@ -42,9 +39,7 @@ class PostLoader(
 
         if (problems.isNotEmpty()) throw ContentException(problems)
 
-        return posts
-            .filter { includeDrafts || !it.meta.draft }
-            .sortedWith(compareByDescending<Post> { it.meta.date }.thenBy { it.slug.value })
+        return posts.sortedWith(compareByDescending<Post> { it.meta.date }.thenBy { it.slug.value })
     }
 
     private class ParseResult(
