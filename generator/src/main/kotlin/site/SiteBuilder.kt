@@ -27,7 +27,8 @@ data class BuildOptions(
     /** Files copied verbatim into the output (CSS, favicon, ...). Optional. */
     val staticDir: Path?,
     val outDir: Path,
-    val includeDrafts: Boolean = false,
+    /** List drafts like published posts. Otherwise a draft page is only reachable by its URL. */
+    val listDrafts: Boolean = false,
     val baseUrlOverride: String? = null,
 )
 
@@ -40,6 +41,7 @@ private fun contentHash(file: Path): String =
 
 data class BuildReport(
     val posts: Int,
+    val unlistedDrafts: Int,
     val tags: Int,
     val files: Int,
 )
@@ -51,7 +53,8 @@ class SiteBuilder(
     @OptIn(ExperimentalPathApi::class)
     fun build(options: BuildOptions): BuildReport {
         val site = SiteConfig.load(options.contentRoot / "site.yaml", options.baseUrlOverride)
-        val posts = loader.load(options.contentRoot / "posts", options.includeDrafts)
+        val (posts, unlistedDrafts) =
+            loader.load(options.contentRoot / "posts").partition { options.listDrafts || !it.meta.draft }
         val tags =
             posts
                 .flatMap { post -> post.meta.tags.map { it to post } }
@@ -86,6 +89,10 @@ class SiteBuilder(
         posts.forEachIndexed { i, post ->
             write("posts/${post.slug}/index.html", templates.post(post, posts.getOrNull(i - 1), posts.getOrNull(i + 1)))
         }
+        // No neighbours, and tags link only to pages that exist: listings do not know about these posts.
+        unlistedDrafts.forEach { post ->
+            write("posts/${post.slug}/index.html", templates.post(post, linkTag = { it in tags }))
+        }
         write("about/index.html", templates.about())
         val resume = MarkdownRenderer().render((options.contentRoot / "resume.md").readText()).html
         val resumePdf = out.resolve(RESUME_PDF.removePrefix("/"))
@@ -99,6 +106,11 @@ class SiteBuilder(
         write("sitemap.xml", Feeds.sitemap(site, posts, tags.keys))
         write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: ${site.absolute("/sitemap.xml")}\n")
 
-        return BuildReport(posts = posts.size, tags = tags.size, files = out.walk().count { it.isRegularFile() })
+        return BuildReport(
+            posts = posts.size,
+            unlistedDrafts = unlistedDrafts.size,
+            tags = tags.size,
+            files = out.walk().count { it.isRegularFile() },
+        )
     }
 }

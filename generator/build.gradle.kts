@@ -20,8 +20,8 @@ val contentDir = layout.settingsDirectory.dir("content")
 val staticDir = layout.settingsDirectory.dir("static")
 val siteDir = layout.buildDirectory.dir("site")
 
-// -Pdrafts=true includes draft posts; -PbaseUrl=https://... overrides site.yaml (used for preview deploys).
-val includeDrafts = providers.gradleProperty("drafts").map(String::toBoolean).orElse(false)
+// -Pdrafts=true lists draft posts like published ones; -PbaseUrl=https://... overrides site.yaml (used for preview deploys).
+val listDrafts = providers.gradleProperty("drafts").map(String::toBoolean).orElse(false)
 val baseUrl = providers.gradleProperty("baseUrl").orElse("")
 
 val generateSite =
@@ -34,7 +34,7 @@ val generateSite =
 
         inputs.dir(contentDir).withPropertyName("content").withPathSensitivity(PathSensitivity.RELATIVE)
         inputs.dir(staticDir).withPropertyName("static").withPathSensitivity(PathSensitivity.RELATIVE)
-        inputs.property("drafts", includeDrafts)
+        inputs.property("drafts", listDrafts)
         inputs.property("baseUrl", baseUrl)
         outputs.dir(siteDir).withPropertyName("site")
         // Output is a pure function of the inputs above plus the generator classpath, so it is safe to cache.
@@ -45,7 +45,7 @@ val generateSite =
         val content = contentDir.asFile.path
         val static = staticDir.asFile.path
         val out = siteDir
-        val drafts = includeDrafts
+        val drafts = listDrafts
         val url = baseUrl
         argumentProviders.add(
             CommandLineArgumentProvider {
@@ -60,7 +60,7 @@ val generateSite =
 
 tasks.register<JavaExec>("serveSite") {
     group = "site"
-    description = "Serves the generated site on http://localhost:8080 (use -Pdrafts=true to include drafts)."
+    description = "Serves the generated site on http://localhost:8080 (use -Pdrafts=true to list drafts)."
     dependsOn(generateSite)
     classpath = sourceSets.main.get().runtimeClasspath
     mainClass = application.mainClass
@@ -76,7 +76,7 @@ tasks.register<JavaExec>("devSite") {
     val content = contentDir.asFile.path
     val static = staticDir.asFile.path
     val out = layout.buildDirectory.dir("dev-site")
-    val drafts = includeDrafts
+    val drafts = listDrafts
     argumentProviders.add(
         CommandLineArgumentProvider {
             buildList {

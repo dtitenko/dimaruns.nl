@@ -48,6 +48,7 @@ class Templates(
         post: Post,
         newer: Post? = null,
         older: Post? = null,
+        linkTag: (String) -> Boolean = { true },
     ): String {
         val title = post.meta.title.noBreakSub3()
         return page(
@@ -57,11 +58,12 @@ class Templates(
             type = "article",
             image = post.meta.image,
             jsonLd = articleJsonLd(post),
+            noIndex = post.meta.draft,
         ) {
             article("post") {
                 attributes["data-views"] = post.slug.value
                 header("hero") {
-                    postMeta(post)
+                    postMeta(post, linkTag)
                     h1 { +title }
                     p("dek") { +post.excerpt.noBreakSub3() }
                     byline()
@@ -216,6 +218,7 @@ class Templates(
         type: String = "website",
         image: String? = null,
         jsonLd: String? = null,
+        noIndex: Boolean = false,
         content: MAIN.() -> Unit,
     ): String =
         "<!DOCTYPE html>\n" +
@@ -227,6 +230,7 @@ class Templates(
                     title(title?.let { "$it · ${site.title}" } ?: site.title)
                     meta(name = "description", content = description)
                     meta(name = "author", content = site.author)
+                    if (noIndex) meta(name = "robots", content = "noindex")
                     themeColor("light", "#F6F4EF")
                     themeColor("dark", "#161517")
                     link(href = site.absolute(path), rel = "canonical")
@@ -472,10 +476,13 @@ class Templates(
         }
     }
 
-    private fun FlowContent.postMeta(post: Post) {
+    private fun FlowContent.postMeta(
+        post: Post,
+        linkTag: (String) -> Boolean = { true },
+    ) {
         p("kicker") {
             post.meta.tags.forEach { tag ->
-                a(tagPath(tag), classes = "tag") { +tag }
+                if (linkTag(tag)) a(tagPath(tag), classes = "tag") { +tag } else span("tag") { +tag }
                 span("sep") { +" · " }
             }
             +"${post.readingMinutes} min read"

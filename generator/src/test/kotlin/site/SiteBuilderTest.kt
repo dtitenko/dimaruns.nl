@@ -34,7 +34,7 @@ class SiteBuilderTest :
                 .site()
                 .post("first.md", "title: First Post\ndate: 2026-01-01\ntags: [kotlin, edge]")
                 .post("second.md", "title: Second <Post> & more\ndate: 2026-02-01\ntags: [kotlin]")
-                .post("draft.md", "title: Secret Draft\ndate: 2026-03-01\ndraft: true")
+                .post("draft.md", "title: Secret Draft\ndate: 2026-03-01\ntags: [kotlin, hidden]\ndraft: true")
 
         // Mirrors the assets that the templates link to.
         fun staticFiles(): Path {
@@ -82,7 +82,6 @@ class SiteBuilderTest :
                 "robots.txt",
                 "assets/style.css",
             ).forEach { (out / it).shouldExist() }
-            (out / "posts/secret-draft").shouldNotExist()
         }
 
         test("every internal link points to a generated file") {
@@ -175,9 +174,31 @@ class SiteBuilderTest :
             html shouldContain """"headline":"Ends \u003c/script> here""""
         }
 
-        test("drafts are rendered and marked when requested") {
+        test("a draft is reachable by its URL, marked and not indexed, but listed nowhere") {
+            val out = build(content())
+            val draft = out / "posts/secret-draft/index.html"
+            val html = draft.readText()
+
+            html shouldContain "<strong>Draft</strong>"
+            html shouldContain NO_INDEX
+            html shouldContain "<a href=\"/tags/kotlin/\" class=\"tag\">kotlin</a>"
+            html shouldContain "<span class=\"tag\">hidden</span>"
+            (out / "tags/hidden").shouldNotExist()
+            (out / "posts/second-post-more/index.html").readText() shouldNotContain NO_INDEX
+            out
+                .walk()
+                .filter { it != draft && it.extension in setOf("html", "xml") }
+                .filter { "secret-draft" in it.readText() }
+                .toList()
+                .shouldBeEmpty()
+        }
+
+        test("drafts are listed like published posts when requested") {
             val out = build(content(), drafts = true)
-            (out / "posts/secret-draft/index.html").readText() shouldContain "<strong>Draft</strong>"
+
+            (out / "index.html").readText() shouldContain "/posts/secret-draft/"
+            (out / "tags/hidden/index.html").shouldExist()
+            (out / "posts/secret-draft/index.html").readText() shouldContain NO_INDEX
         }
 
         test("asset URLs carry a content hash that changes with the file") {
@@ -223,6 +244,8 @@ class SiteBuilderTest :
             }
         }
     })
+
+private const val NO_INDEX = "<meta name=\"robots\" content=\"noindex\">"
 
 private val HREF = Regex("""(?:href|src)="(/[^"#?]*)""")
 

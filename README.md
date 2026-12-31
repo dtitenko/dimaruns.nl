@@ -71,11 +71,13 @@ date: 2026-11-23          # required, ISO date
 summary: One-liner        # optional; defaults to the first paragraph
 tags: [kotlin, edge]      # optional; lowercase-kebab-case
 slug: custom-url          # optional; defaults to the title, e.g. my-post
-draft: true               # optional; excluded unless -Pdrafts=true
+draft: true               # optional; see below
 ---
 
 Markdown body (CommonMark + GFM tables, strikethrough, autolinks).
 ```
+
+A draft is published at its URL with a "Draft" label, so it can be shared by direct link. It is left out of the home page, tag pages, feed and sitemap, and search engines are told not to index it. `-Pdrafts=true` lists drafts like published posts.
 
 Invalid content fails the build with every problem listed at once. Raw HTML in posts is escaped and `javascript:` links are dropped, so the site can use a strict Content-Security-Policy.
 
